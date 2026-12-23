@@ -1,17 +1,20 @@
 {
   "expo": {
-    "name": "_expo_init",
-    "slug": "_expo_init",
+    "name": "GIP",
+    "slug": "gip",
+    "scheme": "gip",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gip.app"
     },
     "android": {
+      "package": "com.gip.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FAF8F5",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +23,27 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "GIP necesita acceso a la cámara para tomar fotos rápidas de tus productos.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "GIP usa tu ubicación para ordenar lugares por cercanía y sugerir el local donde te encuentras."
+        }
+      ],
+      "@maplibre/maplibre-react-native"
+    ]
   }
 }
